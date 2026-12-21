@@ -1,0 +1,35 @@
+<!-- hb_lab : règles personnalisées Wazuh (Phase 7). À copier dans /var/ossec/etc/rules/local_rules.xml.
+     Identifiants 100100-100199 réservés au lab. -->
+<group name="hb_lab,authentication_failures,">
+
+  <!-- Plus de 10 échecs d'authentification SSH en 2 minutes depuis une même IP (ex. Kali -> hb_staff-pc) -->
+  <rule id="100100" level="12" frequency="10" timeframe="120" ignore="120">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_source_ip />
+    <description>hb_lab : brute force SSH - plus de 10 echecs en 2 min depuis $(srcip)</description>
+    <mitre><id>T1110</id></mitre>
+  </rule>
+
+  <!-- Échec de connexion SQL Server (événement 18456, journal Application) -->
+  <rule id="100110" level="5">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^18456$</field>
+    <description>hb_lab : echec de connexion SQL Server sur hb_pos-srv</description>
+  </rule>
+
+  <!-- Plus de 10 échecs SQL en 2 minutes (scénario : mauvais mot de passe sur 6543 depuis la caisse) -->
+  <rule id="100111" level="12" frequency="10" timeframe="120" ignore="120">
+    <if_matched_sid>100110</if_matched_sid>
+    <description>hb_lab : rafale d'echecs de connexion SQL Server (plus de 10 en 2 min)</description>
+    <mitre><id>T1110</id></mitre>
+  </rule>
+
+  <!-- Plus de 10 échecs d'ouverture de session Windows (4625) en 2 minutes depuis une même IP -->
+  <rule id="100120" level="12" frequency="10" timeframe="120" ignore="120">
+    <if_matched_sid>60122</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <description>hb_lab : plus de 10 echecs de session Windows en 2 min depuis $(win.eventdata.ipAddress)</description>
+    <mitre><id>T1110</id></mitre>
+  </rule>
+
+</group>

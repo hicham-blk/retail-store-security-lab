@@ -1,0 +1,7 @@
+vmnet10  existe=True sous-reseau=10.13.10.0/255.255.255.0 carteHote=False dhcp=False nat=False bridge=False => OK
+vmnet11  existe=True sous-reseau=10.13.20.0/255.255.255.0 carteHote=False dhcp=False nat=False bridge=False => OK
+vmnet12  existe=True sous-reseau=10.13.30.0/255.255.255.0 carteHote=False dhcp=False nat=False bridge=False => OK
+vmnet13  existe=True sous-reseau=10.13.40.0/255.255.255.0 carteHote=False dhcp=False nat=False bridge=False => OK
+vmnet14  existe=True sous-reseau=10.13.99.0/255.255.255.0 carteHote=False dhcp=False nat=False bridge=False => OK
+Cartes VMware sur l'hote : VMware Virtual Ethernet Adapter for VMnet8, VMware Virtual Ethernet Adapter for VMnet1
+RESULTAT GLOBAL : OK

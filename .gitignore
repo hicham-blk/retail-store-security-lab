@@ -1,0 +1,35 @@
+# Secrets : jamais dans Git
+secrets/*
+*.env
+.env*
+config.local.*
+scripts/hb_pos-sim/config.ini
+*.key
+*.pem
+*.conf.secret
+wg*.conf
+
+# VM, disques et ISO (stockés hors dépôt : D:/hb_vm, D:/hb_iso)
+*.iso
+*.img
+*.vmdk
+*.vmx
+!configs/vmx/*.vmx
+*.vmxf
+*.vmsd
+*.nvram
+*.vmem
+*.lck
+*.ova
+*.7z
+
+# Python / PyInstaller
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+.venv/
+
+# Modèle vide, sans secret : versionné
+!secrets/.env.example

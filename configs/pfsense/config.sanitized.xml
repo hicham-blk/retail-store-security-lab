@@ -1,0 +1,673 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pfsense>
+	<version>23.3</version>
+	<lastchange />
+	<system>
+		<optimization>normal</optimization>
+		<hostname>hb-pfsense-mag</hostname>
+		<domain>hb-lab.internal</domain>
+		<dnsallowoverride />
+		<group>
+			<name>all</name>
+			<description>All Users</description>
+			<scope>system</scope>
+			<gid>1998</gid>
+			<member>0</member>
+		</group>
+		<group>
+			<name>admins</name>
+			<description>System Administrators</description>
+			<scope>system</scope>
+			<gid>1999</gid>
+			<member>0</member>
+			<priv>page-all</priv>
+		</group>
+		<user>
+			<name>admin</name>
+			<descr>System Administrator</descr>
+			<scope>system</scope>
+			<groupname>admins</groupname>
+			<bcrypt-hash>SUPPRIME</bcrypt-hash>
+			<uid>0</uid>
+			<priv>user-shell-access</priv>
+		</user>
+		<nextuid>2000</nextuid>
+		<nextgid>2000</nextgid>
+		<timeservers>2.pfsense.pool.ntp.org</timeservers>
+		<webgui>
+			<protocol>https</protocol>
+			<loginautocomplete />
+			<ssl-certref>6b21508e6a1a0</ssl-certref>
+			<noantilockout />
+		</webgui>
+		<disablenatreflection>yes</disablenatreflection>
+		<disablesegmentationoffloading />
+		<disablelargereceiveoffloading />
+		<maximumtableentries>400000</maximumtableentries>
+		<powerd_ac_mode>hadp</powerd_ac_mode>
+		<powerd_battery_mode>hadp</powerd_battery_mode>
+		<powerd_normal_mode>hadp</powerd_normal_mode>
+		<bogons>
+			<interval>monthly</interval>
+		</bogons>
+		<hn_altq_enable />
+		<already_run_config_upgrade />
+		<ssh>
+			<enable>enabled</enable>
+		</ssh>
+		<timezone>Africa/Casablanca</timezone>
+	</system>
+	<interfaces>
+		<wan>
+			<enable />
+			<if>vmx0</if>
+			<mtu />
+			<ipaddr>dhcp</ipaddr>
+			<ipaddrv6 />
+			<subnet />
+			<gateway />
+			<blockbogons />
+			<dhcphostname />
+			<media />
+			<mediaopt />
+			<dhcp6-duid />
+			<dhcp6-ia-pd-len>0</dhcp6-ia-pd-len>
+			<descr>WAN</descr>
+		</wan>
+		<lan>
+			<descr>CAISSES</descr>
+			<if>vmx2</if>
+			<enable />
+			<ipaddr>10.13.10.1</ipaddr>
+			<subnet>24</subnet>
+			<spoofmac />
+		</lan>
+		<opt1>
+			<descr>STAFF</descr>
+			<if>vmx4</if>
+			<enable />
+			<ipaddr>10.13.20.1</ipaddr>
+			<subnet>24</subnet>
+			<spoofmac />
+		</opt1>
+		<opt2>
+			<descr>CLIENTS</descr>
+			<if>vmx5</if>
+			<enable />
+			<ipaddr>10.13.30.1</ipaddr>
+			<subnet>24</subnet>
+			<spoofmac />
+		</opt2>
+		<opt3>
+			<descr>CAMERAS</descr>
+			<if>vmx1</if>
+			<enable />
+			<ipaddr>10.13.40.1</ipaddr>
+			<subnet>24</subnet>
+			<spoofmac />
+		</opt3>
+		<opt4>
+			<descr>ADMIN</descr>
+			<if>vmx3</if>
+			<enable />
+			<ipaddr>10.13.99.1</ipaddr>
+			<subnet>24</subnet>
+			<spoofmac />
+		</opt4>
+	</interfaces>
+	<staticroutes />
+	<snmpd>
+		<syslocation />
+		<syscontact />
+		<rocommunity>public</rocommunity>
+	</snmpd>
+	<diag>
+		<ipv6nat>
+			<ipaddr />
+		</ipv6nat>
+	</diag>
+	<nat>
+		<outbound>
+			<mode>automatic</mode>
+		</outbound>
+	</nat>
+	<shaper />
+	<ipsec>
+		<client />
+	</ipsec>
+	<proxyarp />
+	<cron>
+		<item>
+			<minute>*/1</minute>
+			<hour>*</hour>
+			<mday>*</mday>
+			<month>*</month>
+			<wday>*</wday>
+			<who>root</who>
+			<command>/usr/sbin/newsyslog</command>
+		</item>
+		<item>
+			<minute>1</minute>
+			<hour>3</hour>
+			<mday>*</mday>
+			<month>*</month>
+			<wday>*</wday>
+			<who>root</who>
+			<command>/etc/rc.periodic daily</command>
+		</item>
+		<item>
+			<minute>15</minute>
+			<hour>4</hour>
+			<mday>*</mday>
+			<month>*</month>
+			<wday>6</wday>
+			<who>root</who>
+			<command>/etc/rc.periodic weekly</command>
+		</item>
+		<item>
+			<minute>30</minute>
+			<hour>5</hour>
+			<mday>1</mday>
+			<month>*</month>
+			<wday>*</wday>
+			<who>root</who>
+			<command>/etc/rc.periodic monthly</command>
+		</item>
+		<item>
+			<minute>1,31</minute>
+			<hour>0-5</hour>
+			<mday>*</mday>
+			<month>*</month>
+			<wday>*</wday>
+			<who>root</who>
+			<command>/usr/bin/nice -n20 adjkerntz -a</command>
+		</item>
+		<item>
+			<minute>1</minute>
+			<hour>3</hour>
+			<mday>1</mday>
+			<month>*</month>
+			<wday>*</wday>
+			<who>root</who>
+			<command>/usr/bin/nice -n20 /etc/rc.update_bogons.sh</command>
+		</item>
+		<item>
+			<minute>1</minute>
+			<hour>1</hour>
+			<mday>*</mday>
+			<month>*</month>
+			<wday>*</wday>
+			<who>root</who>
+			<command>/usr/bin/nice -n20 /etc/rc.dyndns.update</command>
+		</item>
+		<item>
+			<minute>*/60</minute>
+			<hour>*</hour>
+			<mday>*</mday>
+			<month>*</month>
+			<wday>*</wday>
+			<who>root</who>
+			<command>/usr/bin/nice -n20 /usr/local/sbin/expiretable -v -t 3600 virusprot</command>
+		</item>
+		<item>
+			<minute>30</minute>
+			<hour>12</hour>
+			<mday>*</mday>
+			<month>*</month>
+			<wday>*</wday>
+			<who>root</who>
+			<command>/usr/bin/nice -n20 /etc/rc.update_urltables</command>
+		</item>
+		<item>
+			<minute>1</minute>
+			<hour>0</hour>
+			<mday>*</mday>
+			<month>*</month>
+			<wday>*</wday>
+			<who>root</who>
+			<command>/usr/bin/nice -n20 /etc/rc.update_pkg_metadata</command>
+		</item>
+	</cron>
+	<wol />
+	<rrd>
+		<enable />
+	</rrd>
+	<widgets>
+		<sequence>system_information:col1:show,disks:col1:show,netgate_services_and_support:col2:show,interfaces:col2:show</sequence>
+		<period>10</period>
+	</widgets>
+	<openvpn />
+	<dnshaper />
+	<unbound>
+		<enable />
+		<dnssec />
+		<active_interface />
+		<outgoing_interface />
+		<custom_options />
+		<hideidentity />
+		<hideversion />
+		<dnssecstripped />
+	</unbound>
+	<vlans />
+	<qinqs />
+	<revision>
+		<time>1797345598</time>
+		<description>hb_lab Phase 2 : VLAN, DHCP, alias, regles, syslog (scripts/phase2-generer-config.py)</description>
+		<username>hb_lab</username>
+	</revision>
+	<gateways />
+	<captiveportal />
+	<dnsmasq />
+	<ntpd>
+		<gps />
+	</ntpd>
+	<cert>
+		<refid>6b21508e6a1a0</refid>
+		<descr>GUI default (6b21508e6a1a0)</descr>
+		<type>server</type>
+		<crt>SUPPRIME</crt>
+		<prv>SUPPRIME</prv>
+	</cert>
+	<dhcpd>
+		<lan>
+			<enable />
+			<range>
+				<from>10.13.10.100</from>
+				<to>10.13.10.199</to>
+			</range>
+			<staticmap>
+				<mac>00:50:56:13:10:10</mac>
+				<ipaddr>10.13.10.10</ipaddr>
+				<hostname>hb-caisse-01</hostname>
+				<descr>hb-caisse-01</descr>
+			</staticmap>
+		</lan>
+		<opt1>
+			<enable />
+			<range>
+				<from>10.13.20.100</from>
+				<to>10.13.20.199</to>
+			</range>
+			<staticmap>
+				<mac>00:50:56:13:20:10</mac>
+				<ipaddr>10.13.20.10</ipaddr>
+				<hostname>hb-staff-pc</hostname>
+				<descr>hb-staff-pc</descr>
+			</staticmap>
+		</opt1>
+		<opt2>
+			<enable />
+			<range>
+				<from>10.13.30.100</from>
+				<to>10.13.30.199</to>
+			</range>
+			<staticmap>
+				<mac>00:50:56:13:30:66</mac>
+				<ipaddr>10.13.30.66</ipaddr>
+				<hostname>hb-kali</hostname>
+				<descr>hb-kali</descr>
+			</staticmap>
+		</opt2>
+		<opt3>
+			<enable />
+			<range>
+				<from>10.13.40.100</from>
+				<to>10.13.40.199</to>
+			</range>
+			<staticmap>
+				<mac>00:50:56:13:40:10</mac>
+				<ipaddr>10.13.40.10</ipaddr>
+				<hostname>hb-dvr-sim</hostname>
+				<descr>hb-dvr-sim</descr>
+			</staticmap>
+		</opt3>
+		<opt4>
+			<enable />
+			<range>
+				<from>10.13.99.100</from>
+				<to>10.13.99.199</to>
+			</range>
+			<staticmap>
+				<mac>00:50:56:13:99:10</mac>
+				<ipaddr>10.13.99.10</ipaddr>
+				<hostname>hb-wazuh</hostname>
+				<descr>hb-wazuh</descr>
+			</staticmap>
+		</opt4>
+	</dhcpd>
+	<aliases>
+		<alias>
+			<name>NET_CAISSES</name>
+			<type>network</type>
+			<address>10.13.10.0/24</address>
+			<descr>VLAN 10 Caisses</descr>
+			<detail />
+		</alias>
+		<alias>
+			<name>NET_STAFF</name>
+			<type>network</type>
+			<address>10.13.20.0/24</address>
+			<descr>VLAN 20 Personnel</descr>
+			<detail />
+		</alias>
+		<alias>
+			<name>NET_CLIENTS</name>
+			<type>network</type>
+			<address>10.13.30.0/24</address>
+			<descr>VLAN 30 Wi-Fi clients</descr>
+			<detail />
+		</alias>
+		<alias>
+			<name>NET_CAMERAS</name>
+			<type>network</type>
+			<address>10.13.40.0/24</address>
+			<descr>VLAN 40 Cameras</descr>
+			<detail />
+		</alias>
+		<alias>
+			<name>NET_ADMIN</name>
+			<type>network</type>
+			<address>10.13.99.0/24</address>
+			<descr>VLAN 99 Admin IT</descr>
+			<detail />
+		</alias>
+		<alias>
+			<name>RFC1918</name>
+			<type>network</type>
+			<address>10.0.0.0/8 172.16.0.0/12 192.168.0.0/16</address>
+			<descr>Reseaux prives</descr>
+			<detail />
+		</alias>
+		<alias>
+			<name>NET_WG</name>
+			<type>network</type>
+			<address>10.200.13.0/24</address>
+			<descr>Tunnel WireGuard magasin 13 (Phase 4)</descr>
+			<detail />
+		</alias>
+		<alias>
+			<name>POS_WG</name>
+			<type>host</type>
+			<address>10.200.13.1</address>
+			<descr>hb_pos-srv cote tunnel (Phase 4)</descr>
+			<detail />
+		</alias>
+		<alias>
+			<name>HOTE_LAB</name>
+			<type>host</type>
+			<address>192.168.237.1</address>
+			<descr>PC hote (carte VMnet8) - gestion du lab</descr>
+			<detail />
+		</alias>
+		<alias>
+			<name>PORT_POS</name>
+			<type>port</type>
+			<address>6543</address>
+			<descr>SQL Server hb_pos</descr>
+			<detail />
+		</alias>
+		<alias>
+			<name>PORTS_GESTION</name>
+			<type>port</type>
+			<address>22 443</address>
+			<descr>SSH + webGUI pfSense</descr>
+			<detail />
+		</alias>
+	</aliases>
+	<filter>
+		<rule>
+			<type>block</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800001</tracker>
+			<source>
+				<any />
+			</source>
+			<destination>
+				<address>NET_WG</address>
+			</destination>
+			<log />
+			<floating>yes</floating>
+			<direction>out</direction>
+			<quick>yes</quick>
+			<descr>Anti-fuite : reseau du tunnel jamais par le WAN</descr>
+		</rule>
+		<rule>
+			<type>pass</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800002</tracker>
+			<protocol>tcp</protocol>
+			<source>
+				<address>HOTE_LAB</address>
+			</source>
+			<destination>
+				<network>wanip</network>
+				<port>PORTS_GESTION</port>
+			</destination>
+			<log />
+			<descr>Gestion lab : PC hote -&gt; pfSense SSH/webGUI</descr>
+		</rule>
+		<rule>
+			<type>pass</type>
+			<interface>lan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800003</tracker>
+			<protocol>tcp</protocol>
+			<source>
+				<address>NET_CAISSES</address>
+			</source>
+			<destination>
+				<address>POS_WG</address>
+				<port>PORT_POS</port>
+			</destination>
+			<descr>Caisses -&gt; pos-srv SQL 6543 (tunnel)</descr>
+		</rule>
+		<rule>
+			<type>block</type>
+			<interface>lan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800004</tracker>
+			<source>
+				<any />
+			</source>
+			<destination>
+				<any />
+			</destination>
+			<log />
+			<descr>Caisses : tout le reste bloque</descr>
+		</rule>
+		<rule>
+			<type>pass</type>
+			<interface>opt1</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800005</tracker>
+			<protocol>tcp/udp</protocol>
+			<source>
+				<address>NET_STAFF</address>
+			</source>
+			<destination>
+				<network>opt1ip</network>
+				<port>53</port>
+			</destination>
+			<descr>Personnel -&gt; DNS pfSense</descr>
+		</rule>
+		<rule>
+			<type>pass</type>
+			<interface>opt1</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800006</tracker>
+			<protocol>tcp</protocol>
+			<source>
+				<address>NET_STAFF</address>
+			</source>
+			<destination>
+				<address>POS_WG</address>
+				<port>PORT_POS</port>
+			</destination>
+			<descr>Personnel -&gt; pos-srv SQL 6543 (tunnel)</descr>
+		</rule>
+		<rule>
+			<type>block</type>
+			<interface>opt1</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800007</tracker>
+			<source>
+				<any />
+			</source>
+			<destination>
+				<network>(self)</network>
+			</destination>
+			<log />
+			<descr>Personnel -&gt; pfSense (admin) bloque</descr>
+		</rule>
+		<rule>
+			<type>block</type>
+			<interface>opt1</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800008</tracker>
+			<source>
+				<any />
+			</source>
+			<destination>
+				<address>NET_CAISSES</address>
+			</destination>
+			<log />
+			<descr>Personnel -&gt; Caisses bloque</descr>
+		</rule>
+		<rule>
+			<type>block</type>
+			<interface>opt1</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800009</tracker>
+			<source>
+				<any />
+			</source>
+			<destination>
+				<address>NET_CAMERAS</address>
+			</destination>
+			<log />
+			<descr>Personnel -&gt; Cameras bloque</descr>
+		</rule>
+		<rule>
+			<type>block</type>
+			<interface>opt1</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800010</tracker>
+			<source>
+				<any />
+			</source>
+			<destination>
+				<address>RFC1918</address>
+			</destination>
+			<log />
+			<descr>Personnel -&gt; autres reseaux internes bloque</descr>
+		</rule>
+		<rule>
+			<type>pass</type>
+			<interface>opt1</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800011</tracker>
+			<source>
+				<address>NET_STAFF</address>
+			</source>
+			<destination>
+				<any />
+			</destination>
+			<descr>Personnel -&gt; Internet</descr>
+		</rule>
+		<rule>
+			<type>pass</type>
+			<interface>opt2</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800012</tracker>
+			<protocol>tcp/udp</protocol>
+			<source>
+				<address>NET_CLIENTS</address>
+			</source>
+			<destination>
+				<network>opt2ip</network>
+				<port>53</port>
+			</destination>
+			<descr>Clients -&gt; DNS pfSense</descr>
+		</rule>
+		<rule>
+			<type>block</type>
+			<interface>opt2</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800013</tracker>
+			<source>
+				<any />
+			</source>
+			<destination>
+				<network>(self)</network>
+			</destination>
+			<log />
+			<descr>Clients -&gt; pfSense (admin) bloque</descr>
+		</rule>
+		<rule>
+			<type>block</type>
+			<interface>opt2</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800014</tracker>
+			<source>
+				<any />
+			</source>
+			<destination>
+				<address>RFC1918</address>
+			</destination>
+			<log />
+			<descr>Clients -&gt; reseau interne bloque</descr>
+		</rule>
+		<rule>
+			<type>pass</type>
+			<interface>opt2</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800015</tracker>
+			<source>
+				<address>NET_CLIENTS</address>
+			</source>
+			<destination>
+				<any />
+			</destination>
+			<descr>Clients -&gt; Internet</descr>
+		</rule>
+		<rule>
+			<type>block</type>
+			<interface>opt3</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800016</tracker>
+			<source>
+				<any />
+			</source>
+			<destination>
+				<any />
+			</destination>
+			<log />
+			<descr>Cameras : aucune sortie</descr>
+		</rule>
+		<rule>
+			<type>pass</type>
+			<interface>opt4</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1765800017</tracker>
+			<source>
+				<address>NET_ADMIN</address>
+			</source>
+			<destination>
+				<any />
+			</destination>
+			<descr>Admin IT -&gt; tout (administration)</descr>
+		</rule>
+	</filter>
+	<syslog>
+		<filterdescriptions>1</filterdescriptions>
+		<enable />
+		<remoteserver>10.13.99.10:514</remoteserver>
+		<remoteserver2 />
+		<remoteserver3 />
+		<sourceip>opt4</sourceip>
+		<ipproto>ipv4</ipproto>
+		<logall />
+	</syslog>
+</pfsense>
