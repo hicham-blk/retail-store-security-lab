@@ -321,8 +321,19 @@ Mots de passe console simples en place et vérifiés sur toutes les VM (valeurs 
 Kali : clavier de l'écran de connexion en **français** (login `kali/kali` OK) ; souris invisible → **3D désactivée** dans le `.vmx` (sauvegarde `hb_kali.vmx.bak-3d`).
 Points ouverts :
 1. ~~Confirmer que le curseur souris s'affiche sur Kali~~ → **RÉSOLU par Hicham le 21/12** (curseur Kali OK). Vérifs faites côté système ce jour : login `kali/kali` (clavier fr OK), bureau XFCE chargé, entrée souris fonctionnelle, `open-vm-tools` **active**. NB : la capture VNC ne montre pas le curseur overlay de VMware, seule la fenêtre VMware le montre.
-2. Simplifier (optionnel) le mot de passe du **tableau de bord web Wazuh**.
+2. ~~Simplifier le mot de passe du **tableau de bord web Wazuh**~~ → **FAIT le 21/12** (voir la section dédiée ci-dessous).
 3. ~~Commiter `JOURNAL.md` + `scripts/vnc.py`~~ → **fait le 21/12**.
 4. **Validation finale** des phases 0-9.
 5. ~~Décision nom du dépôt~~ → **tranché le 21/12** : dépôt neutre `retail-store-security-lab`, aucune référence à l'enseigne réelle ni au vrai logiciel de caisse dans le contenu publié (lab 100 % fictif).
 Rappels : au redémarrage du PC les VM sont éteintes (rallumer au besoin) ; après un reboot de pfSense, redémarrer le service WireGuard à la main ; `secrets/.env` et les clés restent hors Git.
+
+## Mot de passe du tableau de bord Wazuh simplifié (2026-12-21)
+Le login web du dashboard = l'utilisateur `admin` de l'indexer Wazuh (le dashboard, lui, se connecte à l'indexer via `kibanaserver`, inchangé). Changement par l'outil officiel :
+`/usr/share/wazuh-indexer/plugins/opensearch-security/tools/wazuh-passwords-tool.sh -u admin -p <nouveau>`
+Points à retenir :
+- **Contrainte de complexité Wazuh** : 8 à 64 caractères, au moins une majuscule, une minuscule, un chiffre et un symbole **pris uniquement dans `. * + ? -`** (le `!` du modèle habituel du lab est refusé).
+- L'outil met aussi à jour **Filebeat** automatiquement (bascule sur le Filebeat keystore : `filebeat.yml` passe à `password: ${password}`).
+- Redémarrage `wazuh-dashboard` + `filebeat` ensuite.
+Vérifications : auth indexer avec le nouveau mot de passe → cluster `green` ; mauvais mot de passe → HTTP 401 ; `filebeat test output` → « talk to server... OK » (les alertes remontent toujours) ; indexer/manager/dashboard/filebeat tous `active`.
+Nouvelle valeur : dans `secrets/.env` (`WAZUH_ADMIN_PASSWORD`, hors Git) — non reproduite ici.
+Astuce d'accès VM utilisée ce jour : les guest-ops `vmrun` sur les VM Linux échouent sous Git Bash tant que les chemins guest (`/bin/bash`, `/tmp/...`) sont convertis par MSYS → lancer vmrun avec `MSYS_NO_PATHCONV=1`.
